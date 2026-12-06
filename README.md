@@ -512,7 +512,7 @@
 ## 五、 獨立封存模組：Jasper 鎮中心深度行程備選方案（第三類景點）
 
 > **⚠️ 啟用前提聲明**：
-> 同行友人許願的 **Maligne Lake（瑪琳湖）、Maligne Canyon（瑪琳峽谷）、Patricia Lake（派翠西亞湖）、Pyramid Lake（金字塔湖）** 全數位於最北端的 Jasper 鎮中心周邊（距 Canmore 單程車程高達 **3.5 至 4.5 小時**）。
+> **Maligne Lake（瑪琳湖）、Maligne Canyon（瑪琳峽谷）、Patricia Lake（派翠西亞湖）、Pyramid Lake（金字塔湖）** 全數位於最北端的 Jasper 鎮中心周邊（距 Canmore 單程車程高達 **3.5 至 4.5 小時**）。
 > **除非團隊決定打破「Canmore 連住 6 晚不換宿」原則，在 Day 7（6/22 週二）晚上改住北側 Jasper 鎮區，否則本模組違反單段車程鐵則，不列入考慮**。
 
 ## 六、 行前預約、通行證與裝備檢查清單（v2.5 完整對照版）
