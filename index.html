@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Banff 洛磯山脈自駕規劃・v2.6 互動行程抽換版</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24'>🏔️</text></svg>">
+  <meta name="description" content="基於 2027_Banff_complete_v2.6.md 製作的互動式行程抽換網頁，含 10 天行程、全景點實景圖片、3+2 兩車分流標記、即時通行證計算與 Markdown 匯出。" />
+  <link rel="stylesheet" href="planner/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <h1>2027 洛磯山脈自駕互動規劃・v2.6</h1>
+        <p class="brand-sub">6/16–6/25（10天9夜）｜5 位成人・兩台車（3＋2）｜Day 4 14:30 YYC 取車 ➔ Day 10 14:30 還車（19:00 班機）</p>
+      </div>
+      <div class="header-actions">
+        <button id="btnUndo" class="btn btn-sm" type="button" disabled title="復原上一步變更">↶ 復原</button>
+        <select id="presetSelect" class="mini-select" aria-label="行程預設方案">
+          <option value="v26">預設：v2.6 完整定案版</option>
+          <option value="light10">比較：light.v1.0 精簡風格</option>
+        </select>
+        <button id="btnReset" class="btn btn-sm" type="button" title="重置回 v2.6 預設行程">↺ 還原原版</button>
+        <button id="btnExport" class="btn btn-sm btn-primary" type="button">⬇ 匯出行程</button>
+        <button id="btnTheme" class="btn btn-sm" type="button" aria-label="切換深淺色主題">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar-wrap" aria-label="主檢視導覽">
+    <div class="nav-bar">
+      <div class="view-tabs" role="tablist">
+        <button class="view-tab active" data-view="itinerary" role="tab" aria-selected="true">📅 每日行程與抽換</button>
+        <button class="view-tab" data-view="gallery" role="tab" aria-selected="false">🖼️ 備選景點圖鑑</button>
+        <button class="view-tab" data-view="overview" role="tab" aria-selected="false">🎫 總覽・通行證＆預約</button>
+      </div>
+      <div id="globalStats" class="global-pills" aria-live="polite"></div>
+    </div>
+  </nav>
+
+  <section id="dayStrip" class="day-strip" aria-label="選擇天數"></section>
+
+  <main id="mainContent" class="container"></main>
+
+  <!-- Slide-over Swap / Add Drawer -->
+  <div id="drawerBackdrop" class="backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer">
+      <div class="drawer-header">
+        <div>
+          <h3 id="drawerTitle">抽換行程</h3>
+          <div id="drawerSubtitle" class="brand-sub"></div>
+        </div>
+        <button id="btnCloseDrawer" class="btn btn-sm" type="button" aria-label="關閉抽換面板">✕ 關閉</button>
+      </div>
+      <div class="drawer-tabs" role="tablist">
+        <button class="view-tab active" data-drawer-tab="recommended" role="tab">✨ 本時段推薦（最順路）</button>
+        <button class="view-tab" data-drawer-tab="pool" role="tab">🔍 全部景點＆備選圖鑑</button>
+        <button class="view-tab" data-drawer-tab="custom" role="tab">✏️ 自訂行程卡片</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox / Export Modal -->
+  <div id="modalBackdrop" class="backdrop center hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="drawer-header">
+        <h3 id="modalTitle">詳細資訊</h3>
+        <button id="btnCloseModal" class="btn btn-sm" type="button" aria-label="關閉視窗">✕ 關閉</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Undo Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button id="toastUndo" class="btn btn-sm btn-primary" type="button">復原</button>
+  </div>
+
+  <script src="planner/data.js"></script>
+  <script src="planner/app.js"></script>
+</body>
+</html>
