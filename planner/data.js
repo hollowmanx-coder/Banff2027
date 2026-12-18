@@ -5,11 +5,11 @@
 window.BANFF_DATA = {
   META: {
     title: "2027 洛磯山脈自駕規劃・v2.6 互動抽換版",
-    subtitle: "6/16–6/25（10天9夜）｜5位成人・兩台車（3＋2配置）",
+    subtitle: "6/16–6/25（10天9夜）｜我們這車 3 人自駕（Canmore 公寓與情侶檔合住）",
     dates: "2027/06/16（週三）– 2027/06/25（週五）",
-    partySize: 5,
-    partySplit: "我們 3 人一台 ＋ 情侶朋友 2 人一台",
-    rentalWindow: "Day 4 14:30 YYC 取兩台車 ➔ Day 10 14:30 YYC 還兩台車（精準 6 天整）",
+    partySize: 3,
+    partySplit: "我們這車 3 人同車（Day 1–3 先抵卡加利 2 人，Day 4 YYC 接第 3 位朋友；情侶檔 2 人全程獨立行動，僅於 Canmore 公寓合住）",
+    rentalWindow: "Day 4 14:30 YYC 接同車朋友＆取休旅車 ➔ Day 10 14:30 YYC 還車（精準 6 天整）",
     flightTime: "Day 10 晚間 19:00 YYC 起飛（預留 4.5 小時航廈逛街與貴賓室候機）",
     maxDriveMin: 45,
     minRestMin: 10,
@@ -39,19 +39,19 @@ window.BANFF_DATA = {
       theme: "全程免租車｜會議報到＋MEC 防熊裝備＋王子島公園",
       wakeTime: "09:00",
       departTime: "10:00",
-      base: "Hyatt Regency Calgary（我們 3 人）",
+      base: "Hyatt Regency Calgary（我們先抵卡加利 2 人）",
       carStatus: "免租車（步行／免費 CTrain 區）",
       coreGoal: "維持 09:00 起床、10:00 出門從容作息；完成會議報到並於 MEC 購足進山裝備與防熊噴霧，在議程空檔純步行王子島河狸濕地與和平橋舒緩時差。",
       alerts: [
-        "防熊噴霧於 MEC 櫃檯登記購買後先收飯店房內大行李，嚴禁帶入機場安檢區（Day 4 搭 Uber 去取車時再放入兩車後車廂）。",
+        "防熊噴霧於 MEC 櫃檯登記購買後先收飯店房內大行李，嚴禁帶入機場安檢區（Day 4 搭 Uber 去 YYC 接同車朋友並取車時直接放入休旅車後車廂）。",
         "市中心第 7 大道 City Hall 至 Downtown West/Kerby 區間屬 CTrain 全日免費區。"
       ],
       defaultItems: [
-        { itemId: "hyatt_calgary", timeSlot: "10:00–11:00", driveMin: 0, party: "three" },
-        { itemId: "mec_calgary", timeSlot: "11:15–12:15", driveMin: 0, party: "three" },
-        { itemId: "calgary_library", timeSlot: "14:00–15:15", driveMin: 0, party: "three" },
-        { itemId: "princes_island", timeSlot: "17:00–18:10", driveMin: 0, party: "three" },
-        { itemId: "peace_bridge", timeSlot: "18:10–18:50", driveMin: 0, party: "three" }
+        { itemId: "hyatt_calgary", timeSlot: "10:00–11:00", driveMin: 0, party: "calgary2" },
+        { itemId: "mec_calgary", timeSlot: "11:15–12:15", driveMin: 0, party: "calgary2" },
+        { itemId: "calgary_library", timeSlot: "14:00–15:15", driveMin: 0, party: "calgary2" },
+        { itemId: "princes_island", timeSlot: "17:00–18:10", driveMin: 0, party: "calgary2" },
+        { itemId: "peace_bridge", timeSlot: "18:10–18:50", driveMin: 0, party: "calgary2" }
       ]
     },
     {
@@ -62,15 +62,15 @@ window.BANFF_DATA = {
       theme: "全程免租車｜飯店免費單車／輕軌／步行",
       wakeTime: "09:00",
       departTime: "10:00",
-      base: "Hyatt Regency Calgary（我們 3 人）",
+      base: "Hyatt Regency Calgary（我們先抵卡加利 2 人）",
       carStatus: "免租車（飯店單車／CTrain／步行）",
       coreGoal: "會議空檔從 4 項免開車都市生態與人文選用行程自由搭配（預設顯示 A 弓河單車＋B 動物園，可一鍵抽換 C 音樂中心或 D 遺產村）。",
       alerts: [
         "Inglewood 候鳥保護區 16:00 閉園；Calgary Zoo「Wild Canada」推薦水底看北極熊；Studio Bell 與 Heritage Park 17:00 閉館。"
       ],
       defaultItems: [
-        { itemId: "inglewood_bird", timeSlot: "10:30–13:00", driveMin: 0, party: "three" },
-        { itemId: "calgary_zoo", timeSlot: "14:00–16:45", driveMin: 0, party: "three" }
+        { itemId: "inglewood_bird", timeSlot: "10:30–13:00", driveMin: 0, party: "calgary2" },
+        { itemId: "calgary_zoo", timeSlot: "14:00–16:45", driveMin: 0, party: "calgary2" }
       ]
     },
     {
@@ -78,43 +78,43 @@ window.BANFF_DATA = {
       date: "6/18",
       weekday: "週五",
       title: "卡加利會議 Day 3・完全不租車日（A–D＋Nose Hill 自由選）",
-      theme: "全程免租車｜省下 1 天雙車租金與市中心停車費",
+      theme: "全程免租車｜省下 1 天租車費與市中心停車費",
       wakeTime: "09:00",
       departTime: "10:00",
-      base: "Hyatt Regency Calgary（我們 3 人）",
+      base: "Hyatt Regency Calgary（我們先抵卡加利 2 人）",
       carStatus: "免租車（單車／CTrain／步行）",
       coreGoal: "會議第 3 天完全不取車，於議程空檔利用飯店單車、紅線輕軌或步行體驗都市濕地鱒魚孵化場、百年岩石花園或魚溪荒野公園。",
       alerts: [
         "Pearce Estate 園區之 Bow Habitat Station 週五正常開放（09:30–16:00），避開週日週一閉館日；Reader Rock Garden 6 月正值巔峰花季。"
       ],
       defaultItems: [
-        { itemId: "pearce_estate", timeSlot: "10:15–12:30", driveMin: 0, party: "three" },
-        { itemId: "reader_rock_garden", timeSlot: "14:30–16:00", driveMin: 0, party: "three" }
+        { itemId: "pearce_estate", timeSlot: "10:15–12:30", driveMin: 0, party: "calgary2" },
+        { itemId: "reader_rock_garden", timeSlot: "14:30–16:00", driveMin: 0, party: "calgary2" }
       ]
     },
     {
       day: 4,
       date: "6/19",
       weekday: "週六",
-      title: "14:30 YYC 接機取兩車進山 ➔ 狼犬保護區 ➔ Many Springs ➔ BBQ ＆ 觀星",
-      theme: "5 人會合兩台車（3＋2）｜1A 公路進山＋深夜近郊首選觀星",
+      title: "14:30 YYC 接同車朋友＆取車進山 ➔ 狼犬保護區 ➔ Many Springs ➔ BBQ ＆ 觀星",
+      theme: "我們這車 3 人會合自駕｜1A 公路進山＋Canmore 入住合住公寓＋近郊觀星",
       wakeTime: "09:00",
       departTime: "13:45",
-      base: "Canmore 公寓（連住 6 晚起點）",
-      carStatus: "兩台車（14:30 YYC 同點取車）",
-      coreGoal: "我們 3 人早餐與 08:00 搶訂 Day 6 雙湖接駁巴士後享用市中心熱食午餐；14:30 於 YYC 與情侶朋友會合同步領取兩台車（3＋2），開 1A 進山訪狼犬與地下湧泉，晚間 5 人陽台牛排 BBQ 並視天氣進行近郊觀星。",
+      base: "Canmore 公寓（連住 6 晚・與各自行動的情侶檔合住）",
+      carStatus: "休旅車 1 台（14:30 YYC 取車・3 人共乘）",
+      coreGoal: "我們先在卡加利的 2 人早餐與 08:00 搶訂 Day 6 雙湖接駁巴士後享用市中心熱食午餐；14:30 於 YYC 接我們這車第 3 位朋友（3 人到齊）並領取休旅車，開 1A 進山訪狼犬與地下湧泉，晚間入住與情侶檔合住之 Canmore 公寓陽台牛排 BBQ 並視天氣進行近郊觀星。",
       alerts: [
         "【重點時間門檻】Day 6 雙湖接駁巴士 60% 名額於今日 08:00 開放搶票；YYC 14:30 取車後務必 14:40 前駛出停車場趕赴 15:30 狼犬導覽（若逾 14:45 改走應變預案，狼犬順延至 Day 10 上午 10:30）。",
-        "於 YYC 拿到兩車牌照後，手機現場為兩台車綁定購買 Day 4（6/19）與 Day 9（6/24）Kananaskis 單日票（合計 60 加幣）。若抽換為 Stoney Nakoda 可現省 Day 4 兩車 30 加幣！"
+        "於 YYC 拿到車牌後，手機現場綁定購買 Day 4（6/19）與 Day 9（6/24）Kananaskis 單日票（合計 30 加幣）。若抽換為 Stoney Nakoda 可現省 Day 4 單日票 15 加幣！"
       ],
       defaultItems: [
-        { itemId: "calgary_downtown_lunch", timeSlot: "12:15–13:35", driveMin: 0, party: "three" },
-        { itemId: "yyc_rental", timeSlot: "13:45–14:40", driveMin: 25, party: "all" },
-        { itemId: "yamnuska_wolfdog", timeSlot: "15:20–17:00", driveMin: 40, party: "all" },
-        { itemId: "many_springs", timeSlot: "17:30–18:10", driveMin: 30, party: "all" },
-        { itemId: "policemans_creek", timeSlot: "19:25–20:10", driveMin: 20, party: "all" },
-        { itemId: "canmore_bbq", timeSlot: "20:15–21:35", driveMin: 0, party: "all" },
-        { itemId: "quarry_lake", timeSlot: "23:50–01:00", driveMin: 5, party: "all" }
+        { itemId: "calgary_downtown_lunch", timeSlot: "12:15–13:35", driveMin: 0, party: "calgary2" },
+        { itemId: "yyc_rental", timeSlot: "13:45–14:40", driveMin: 25, party: "three" },
+        { itemId: "yamnuska_wolfdog", timeSlot: "15:20–17:00", driveMin: 40, party: "three" },
+        { itemId: "many_springs", timeSlot: "17:30–18:10", driveMin: 30, party: "three" },
+        { itemId: "policemans_creek", timeSlot: "19:25–20:10", driveMin: 20, party: "three" },
+        { itemId: "canmore_bbq", timeSlot: "20:15–21:35", driveMin: 0, party: "three" },
+        { itemId: "quarry_lake", timeSlot: "23:50–01:00", driveMin: 5, party: "three" }
       ]
     },
     {
@@ -126,25 +126,25 @@ window.BANFF_DATA = {
       wakeTime: "09:00",
       departTime: "10:00",
       base: "Canmore 公寓",
-      carStatus: "兩台車（3＋2｜需 Parks Canada 通行證）",
+      carStatus: "休旅車 1 台（我們這車 3 人｜需 Parks Canada 通行證）",
       coreGoal: "上午直取優鶴高瀑與翡翠湖，下午轉進無團客之 93S 庫特尼三景（大理石峽谷＋紅土彩繪冷泉＋努馬瀑布），晚間班夫鎮熱食晚餐後 21:22 天黑前返房。",
       alerts: [
         "Yoho Valley Road 若 6 月中旬尚未開通，可一鍵將「Takakkaw Falls」抽換為「Wapta Falls 幕簾巨瀑」或延長「Spiral Tunnels」觀察貨運列車。",
         "想避開父親節週日班夫鎮與翡翠湖車潮，可考慮只保留下午 93S 庫特尼路線（參考 light.v1.0 預設）。"
       ],
       defaultItems: [
-        { itemId: "castle_mountain_cliff", timeSlot: "10:38–10:50", driveMin: 38, party: "all" },
-        { itemId: "spiral_tunnels", timeSlot: "11:22–11:35", driveMin: 32, party: "all" },
-        { itemId: "takakkaw_falls", timeSlot: "12:00–12:40", driveMin: 25, party: "all" },
-        { itemId: "field_village", timeSlot: "13:00–14:05", driveMin: 20, party: "all" },
-        { itemId: "natural_bridge", timeSlot: "14:15–14:35", driveMin: 10, party: "all" },
-        { itemId: "emerald_lake", timeSlot: "14:45–15:55", driveMin: 10, party: "all" },
-        { itemId: "morants_curve", timeSlot: "16:31–16:45", driveMin: 36, party: "all" },
-        { itemId: "marble_canyon", timeSlot: "17:15–17:50", driveMin: 30, party: "all" },
-        { itemId: "paint_pots", timeSlot: "17:53–18:33", driveMin: 3, party: "all" },
-        { itemId: "numa_falls", timeSlot: "18:43–18:58", driveMin: 10, party: "all" },
-        { itemId: "continental_divide", timeSlot: "19:13–19:23", driveMin: 15, party: "all" },
-        { itemId: "banff_town", timeSlot: "19:53–21:00", driveMin: 30, party: "all" }
+        { itemId: "castle_mountain_cliff", timeSlot: "10:38–10:50", driveMin: 38, party: "three" },
+        { itemId: "spiral_tunnels", timeSlot: "11:22–11:35", driveMin: 32, party: "three" },
+        { itemId: "takakkaw_falls", timeSlot: "12:00–12:40", driveMin: 25, party: "three" },
+        { itemId: "field_village", timeSlot: "13:00–14:05", driveMin: 20, party: "three" },
+        { itemId: "natural_bridge", timeSlot: "14:15–14:35", driveMin: 10, party: "three" },
+        { itemId: "emerald_lake", timeSlot: "14:45–15:55", driveMin: 10, party: "three" },
+        { itemId: "morants_curve", timeSlot: "16:31–16:45", driveMin: 36, party: "three" },
+        { itemId: "marble_canyon", timeSlot: "17:15–17:50", driveMin: 30, party: "three" },
+        { itemId: "paint_pots", timeSlot: "17:53–18:33", driveMin: 3, party: "three" },
+        { itemId: "numa_falls", timeSlot: "18:43–18:58", driveMin: 10, party: "three" },
+        { itemId: "continental_divide", timeSlot: "19:13–19:23", driveMin: 15, party: "three" },
+        { itemId: "banff_town", timeSlot: "19:53–21:00", driveMin: 30, party: "three" }
       ]
     },
     {
@@ -156,22 +156,22 @@ window.BANFF_DATA = {
       wakeTime: "09:00",
       departTime: "10:00",
       base: "Canmore 公寓",
-      carStatus: "兩台車（含 Parks Canada 巴士）",
+      carStatus: "休旅車 1 台（含 Parks Canada 巴士）",
       coreGoal: "上午把握 6 月底前限定 1A 東段無車日騎電輔車（收 Muleshoe 紅椅子）；下午改至平日免費停滑雪場轉搭官方雙湖巴士暢遊夢蓮湖與路易斯湖；傍晚黃金餘暉連收明尼萬卡環線三座紅椅子與東向 Valleyview。",
       alerts: [
-        "1A 騎行請 5 人結伴同行、勿戴耳機並隨身攜帶防熊噴霧；遇雨可將電輔車抽換為「Fenland Trail 百年雲杉環線」或「Banff Park Museum」。",
+        "1A 騎行請 3 人結伴同行、勿戴耳機並隨身攜帶防熊噴霧；遇雨可將電輔車抽換為「Fenland Trail 百年雲杉環線」或「Banff Park Museum」。",
         "明尼萬卡環線可依體力決定是否加插「Johnson Lake」15 分鐘沙灘休憩。"
       ],
       defaultItems: [
-        { itemId: "bow_valley_ebike", timeSlot: "10:30–13:00", driveMin: 25, party: "all" },
-        { itemId: "banff_town_lunch", timeSlot: "13:00–14:05", driveMin: 0, party: "all" },
-        { itemId: "moraine_lake", timeSlot: "15:25–16:30", driveMin: 40, party: "all" },
-        { itemId: "lake_louise", timeSlot: "16:55–17:50", driveMin: 0, party: "all" },
-        { itemId: "lake_louise_village", timeSlot: "18:15–19:15", driveMin: 5, party: "all" },
-        { itemId: "cascade_ponds", timeSlot: "19:57–20:12", driveMin: 42, party: "all" },
-        { itemId: "two_jack_lake", timeSlot: "20:15–20:30", driveMin: 3, party: "all" },
-        { itemId: "lake_minnewanka", timeSlot: "20:35–20:45", driveMin: 5, party: "all" },
-        { itemId: "valleyview_banff", timeSlot: "20:53–21:03", driveMin: 8, party: "all" }
+        { itemId: "bow_valley_ebike", timeSlot: "10:30–13:00", driveMin: 25, party: "three" },
+        { itemId: "banff_town_lunch", timeSlot: "13:00–14:05", driveMin: 0, party: "three" },
+        { itemId: "moraine_lake", timeSlot: "15:25–16:30", driveMin: 40, party: "three" },
+        { itemId: "lake_louise", timeSlot: "16:55–17:50", driveMin: 0, party: "three" },
+        { itemId: "lake_louise_village", timeSlot: "18:15–19:15", driveMin: 5, party: "three" },
+        { itemId: "cascade_ponds", timeSlot: "19:57–20:12", driveMin: 42, party: "three" },
+        { itemId: "two_jack_lake", timeSlot: "20:15–20:30", driveMin: 3, party: "three" },
+        { itemId: "lake_minnewanka", timeSlot: "20:35–20:45", driveMin: 5, party: "three" },
+        { itemId: "valleyview_banff", timeSlot: "20:53–21:03", driveMin: 8, party: "three" }
       ]
     },
     {
@@ -183,31 +183,31 @@ window.BANFF_DATA = {
       wakeTime: "07:30",
       departTime: "08:00",
       base: "Canmore 公寓",
-      carStatus: "兩台車（全天 3–42 分鐘分段行駛）",
+      carStatus: "休旅車 1 台（全天 3–42 分鐘分段行駛）",
       coreGoal: "配合全線休息站拉長至 10–15 分鐘，提前於 07:30 起床／08:00 出發；上午趁直射光拍沛托湖，12:06 搶先團客抵探索中心吃熱食午餐，下午 13:30 搭巨輪雪車（堅決跳過擁擠 Skywalk），至阿薩巴斯卡瀑布即南返於 20:55 抵露易絲湖村晚餐，23:05 返抵 Canmore。",
       alerts: [
         "【體力減壓閥】若下午在 Sunwapta Falls 後想早點回房休息，直接於此折返不跑阿薩巴斯卡瀑布，可省約 55 分鐘提前於 22:10 到家！",
         "回程抵達露易絲湖村已 20:55：週二優先訂位營業至 22:00 的 Timberwolf Pizza，或選免訂位開至 23:00 的 The Outpost Pub。"
       ],
       defaultItems: [
-        { itemId: "castle_mtn_day7", timeSlot: "08:40–08:50", driveMin: 40, party: "all" },
-        { itemId: "herbert_lake", timeSlot: "09:17–09:27", driveMin: 27, party: "all" },
-        { itemId: "bow_lake", timeSlot: "09:54–10:07", driveMin: 27, party: "all" },
-        { itemId: "peyto_lake", timeSlot: "10:13–10:41", driveMin: 6, party: "all" },
-        { itemId: "silverhorn_creek", timeSlot: "10:51–11:03", driveMin: 10, party: "all" },
-        { itemId: "weeping_wall", timeSlot: "11:38–11:48", driveMin: 35, party: "all" },
-        { itemId: "icefield_lunch", timeSlot: "12:06–13:25", driveMin: 18, party: "all" },
-        { itemId: "columbia_icefield", timeSlot: "13:30–14:55", driveMin: 0, party: "all" },
-        { itemId: "wilcox_pass", timeSlot: "14:58–15:48", driveMin: 3, party: "all" },
-        { itemId: "sunwapta_falls", timeSlot: "16:26–16:38", driveMin: 38, party: "all" },
-        { itemId: "athabasca_falls", timeSlot: "16:58–17:23", driveMin: 20, party: "all" },
-        { itemId: "honeymoon_rest", timeSlot: "17:38–17:48", driveMin: 15, party: "all" },
-        { itemId: "tangle_creek", timeSlot: "18:22–18:32", driveMin: 34, party: "all" },
-        { itemId: "crossing_rest", timeSlot: "19:14–19:24", driveMin: 42, party: "all" },
-        { itemId: "mistaya_canyon", timeSlot: "19:31–19:51", driveMin: 7, party: "all" },
-        { itemId: "bow_lake_sunset", timeSlot: "20:17–20:27", driveMin: 26, party: "all" },
-        { itemId: "ll_village_dinner_day7", timeSlot: "20:55–21:55", driveMin: 28, party: "all" },
-        { itemId: "castle_junction_night", timeSlot: "22:15–22:25", driveMin: 20, party: "all" }
+        { itemId: "castle_mtn_day7", timeSlot: "08:40–08:50", driveMin: 40, party: "three" },
+        { itemId: "herbert_lake", timeSlot: "09:17–09:27", driveMin: 27, party: "three" },
+        { itemId: "bow_lake", timeSlot: "09:54–10:07", driveMin: 27, party: "three" },
+        { itemId: "peyto_lake", timeSlot: "10:13–10:41", driveMin: 6, party: "three" },
+        { itemId: "silverhorn_creek", timeSlot: "10:51–11:03", driveMin: 10, party: "three" },
+        { itemId: "weeping_wall", timeSlot: "11:38–11:48", driveMin: 35, party: "three" },
+        { itemId: "icefield_lunch", timeSlot: "12:06–13:25", driveMin: 18, party: "three" },
+        { itemId: "columbia_icefield", timeSlot: "13:30–14:55", driveMin: 0, party: "three" },
+        { itemId: "wilcox_pass", timeSlot: "14:58–15:48", driveMin: 3, party: "three" },
+        { itemId: "sunwapta_falls", timeSlot: "16:26–16:38", driveMin: 38, party: "three" },
+        { itemId: "athabasca_falls", timeSlot: "16:58–17:23", driveMin: 20, party: "three" },
+        { itemId: "honeymoon_rest", timeSlot: "17:38–17:48", driveMin: 15, party: "three" },
+        { itemId: "tangle_creek", timeSlot: "18:22–18:32", driveMin: 34, party: "three" },
+        { itemId: "crossing_rest", timeSlot: "19:14–19:24", driveMin: 42, party: "three" },
+        { itemId: "mistaya_canyon", timeSlot: "19:31–19:51", driveMin: 7, party: "three" },
+        { itemId: "bow_lake_sunset", timeSlot: "20:17–20:27", driveMin: 26, party: "three" },
+        { itemId: "ll_village_dinner_day7", timeSlot: "20:55–21:55", driveMin: 28, party: "three" },
+        { itemId: "castle_junction_night", timeSlot: "22:15–22:25", driveMin: 20, party: "three" }
       ]
     },
     {
@@ -219,19 +219,19 @@ window.BANFF_DATA = {
       wakeTime: "09:00",
       departTime: "10:20",
       base: "Canmore 公寓",
-      carStatus: "兩台車（免進 Banff 市區）",
+      carStatus: "休旅車 1 台（免進 Banff 市區）",
       coreGoal: "10:20 出發並於第 3 髮夾彎 Lookout 休息 15 分鐘；上午 11:30 進行 Via Ferrata 懸崖攀登與山頂紅椅子拍照；返房吃完熱食與完整洗澡午休 2 小時 10 分鐘後，18:00 搭乘由嚮導操槳的弓河黃昏無聲漂流，午夜展開 00:05–01:30 無月光極致銀河觀測！",
       alerts: [
         "若想把 Day 8 改得更隨興輕鬆（比照 light.v1.0），可將 Via Ferrata 改至下午或僅保留 Canmore 弓河無聲漂流。",
-        "23:45 出發前往斯普雷湖／Barrier Dam，跨 00:00 即為 Day 9（6/24）日曆天，直接共用兩車既有的 Day 9 K-Pass（0 加幣）！"
+        "23:45 出發前往斯普雷湖／Barrier Dam，跨 00:00 即為 Day 9（6/24）日曆天，直接共用我們這車既有的 Day 9 K-Pass（0 加幣）！"
       ],
       defaultItems: [
-        { itemId: "norquay_lookout", timeSlot: "10:50–11:05", driveMin: 30, party: "all" },
-        { itemId: "norquay_via_ferrata", timeSlot: "11:30–14:00", driveMin: 5, party: "all" },
-        { itemId: "canmore_lunch_nap", timeSlot: "14:35–17:45", driveMin: 25, party: "all" },
-        { itemId: "canmore_rafting", timeSlot: "17:50–19:30", driveMin: 5, party: "all" },
-        { itemId: "canmore_dinner_day8", timeSlot: "19:35–20:50", driveMin: 5, party: "all" },
-        { itemId: "spray_lakes_milkyway", timeSlot: "23:45–01:30", driveMin: 21, party: "all" }
+        { itemId: "norquay_lookout", timeSlot: "10:50–11:05", driveMin: 30, party: "three" },
+        { itemId: "norquay_via_ferrata", timeSlot: "11:30–14:00", driveMin: 5, party: "three" },
+        { itemId: "canmore_lunch_nap", timeSlot: "14:35–17:45", driveMin: 25, party: "three" },
+        { itemId: "canmore_rafting", timeSlot: "17:50–19:30", driveMin: 5, party: "three" },
+        { itemId: "canmore_dinner_day8", timeSlot: "19:35–20:50", driveMin: 5, party: "three" },
+        { itemId: "spray_lakes_milkyway", timeSlot: "23:45–01:30", driveMin: 21, party: "three" }
       ]
     },
     {
@@ -239,24 +239,24 @@ window.BANFF_DATA = {
       date: "6/24",
       weekday: "週四",
       title: "40 號公路尋熊 ＆ 高山冰斗尋旱獺 ➔ 下午四大自由選配 ➔ 觀星備案夜",
-      theme: "全加拿大最高鋪面公路 Highwood Pass｜兩車可 3＋2 彈性拆隊",
+      theme: "全加拿大最高鋪面公路 Highwood Pass｜Kananaskis 尋熊＋下午四大選配",
       wakeTime: "09:00",
       departTime: "10:00",
       base: "Canmore 公寓（最後一晚）",
-      carStatus: "兩台車（需 Day 9 K-Pass｜可拆隊）",
-      coreGoal: "上午沿 Kananaskis 40 號公路慢速尋熊，停 Barrier Dam 與 Wedge Pond 各伸展 15 分鐘後走訪 Ptarmigan Cirque 高山冰斗；下山停 Mt. Lorette Ponds 散步 15 分鐘返 Canmore 吃午餐，下午兩車可自由從 A–D 四大選配擇一或拆隊進行。",
+      carStatus: "休旅車 1 台（需 Day 9 K-Pass｜我們這車 3 人）",
+      coreGoal: "上午沿 Kananaskis 40 號公路慢速尋熊，停 Barrier Dam 與 Wedge Pond 各伸展 15 分鐘後走訪 Ptarmigan Cirque 高山冰斗；下山停 Mt. Lorette Ponds 散步 15 分鐘返 Canmore 吃午餐，下午可自由從 A–D 四大選配擇一進行。",
       alerts: [
-        "若上午想分隊進行高強度登頂，或 Highwood Pass 臨時封路，可一鍵將「Ptarmigan Cirque」抽換為「Ha Ling Peak 哈靈峰」或「Troll Falls」。",
+        "若上午想進行高強度登頂，或 Highwood Pass 臨時封路，可一鍵將「Ptarmigan Cirque」抽換為「Ha Ling Peak 哈靈峰」或「Troll Falls」。",
         "若 Day 8 深夜已成功追到銀河，今晚不必留防熊噴霧，可趁戶外店打烊前回收或於明早 10:15 退房時交櫃檯（嚴禁帶進機場！）。"
       ],
       defaultItems: [
-        { itemId: "barrier_lake", timeSlot: "10:28–10:43", driveMin: 28, party: "all" },
-        { itemId: "wedge_pond", timeSlot: "11:03–11:18", driveMin: 20, party: "all" },
-        { itemId: "ptarmigan_cirque", timeSlot: "11:50–13:50", driveMin: 30, party: "all" },
-        { itemId: "mt_lorette_ponds", timeSlot: "14:28–14:43", driveMin: 38, party: "all" },
-        { itemId: "canmore_lunch_day9", timeSlot: "15:20–16:30", driveMin: 35, party: "all" },
-        { itemId: "nordic_disc_golf", timeSlot: "16:35–18:35", driveMin: 8, party: "all" },
-        { itemId: "canmore_farewell_dinner", timeSlot: "19:15–21:15", driveMin: 8, party: "all" }
+        { itemId: "barrier_lake", timeSlot: "10:28–10:43", driveMin: 28, party: "three" },
+        { itemId: "wedge_pond", timeSlot: "11:03–11:18", driveMin: 20, party: "three" },
+        { itemId: "ptarmigan_cirque", timeSlot: "11:50–13:50", driveMin: 30, party: "three" },
+        { itemId: "mt_lorette_ponds", timeSlot: "14:28–14:43", driveMin: 38, party: "three" },
+        { itemId: "canmore_lunch_day9", timeSlot: "15:20–16:30", driveMin: 35, party: "three" },
+        { itemId: "nordic_disc_golf", timeSlot: "16:35–18:35", driveMin: 8, party: "three" },
+        { itemId: "canmore_farewell_dinner", timeSlot: "19:15–21:15", driveMin: 8, party: "three" }
       ]
     },
     {
@@ -264,21 +264,21 @@ window.BANFF_DATA = {
       date: "6/25",
       weekday: "週五",
       title: "10:15 退房 ➔ Ghost Lake 20 分鐘 ➔ Cochrane 午餐 ➔ 14:30 YYC 還車 ＆ 19:00 班機",
-      theme: "還兩台車滿 6 天整｜含 CrossIron Mills 選配與 YYC 航廈 4.5 小時逛街攻略",
+      theme: "還車滿 6 天整｜含 CrossIron Mills 選配與 YYC 航廈 4.5 小時逛街攻略",
       wakeTime: "09:00",
       departTime: "10:15",
       base: "Canmore 退房 ➔ 卡加利國際機場（YYC）",
-      carStatus: "兩台車（14:15–14:30 同時於 YYC 還車）",
-      coreGoal: "10:15 從容退房回收防熊噴霧，停 Ghost Lake 水庫遠眺群山 20 分鐘；Cochrane 享用 1 小時 15 分熱食午餐與老街冰淇淋（亦可 12:35 提前衝 CrossIron Mills Outlet），14:30 準時還兩台車後進入 YYC 逛街用餐、領線上免稅品並至貴賓室候機搭 19:00 班機。",
+      carStatus: "休旅車 1 台（14:15–14:30 於 YYC 還車）",
+      coreGoal: "10:15 從容退房回收防熊噴霧，停 Ghost Lake 水庫遠眺群山 20 分鐘；Cochrane 享用 1 小時 15 分熱食午餐與老街冰淇淋（亦可 12:35 提前衝 CrossIron Mills Outlet），14:30 準時還車後進入 YYC 逛街用餐、領線上免稅品並至貴賓室候機搭 19:00 班機。",
       alerts: [
         "【避雷提醒】YYC 航廈內原本的航空太空博物館 SpacePort Museum 已永久歇業關閉，請勿前往撲空。",
         "Calgary Duty Free（D／E 區，06:00–20:00）建議出發前上 shopdutyfree.com 線上預訂享約 20% 折扣並免現場排隊領取；飛美國線 Concourse E 預先清關通常於起飛前 2 小時內開放。"
       ],
       defaultItems: [
-        { itemId: "ghost_lake", timeSlot: "10:50–11:10", driveMin: 35, party: "all" },
-        { itemId: "cochrane_town", timeSlot: "11:30–13:30", driveMin: 18, party: "all" },
-        { itemId: "yyc_return", timeSlot: "14:05–14:30", driveMin: 35, party: "all" },
-        { itemId: "yyc_airport_lounge", timeSlot: "14:30–19:00", driveMin: 0, party: "all" }
+        { itemId: "ghost_lake", timeSlot: "10:50–11:10", driveMin: 35, party: "three" },
+        { itemId: "cochrane_town", timeSlot: "11:30–13:30", driveMin: 18, party: "three" },
+        { itemId: "yyc_return", timeSlot: "14:05–14:30", driveMin: 35, party: "three" },
+        { itemId: "yyc_airport_lounge", timeSlot: "14:30–19:00", driveMin: 0, party: "three" }
       ]
     }
   ],
@@ -322,12 +322,12 @@ window.BANFF_DATA = {
       passType: "free",
       requiresBooking: false,
       bookingDetail: "",
-      summary: "步行 12–15 分鐘或搭免費 CTrain 至 8th St SW，一次購足兩台車登山杖、防滑防水鞋襪、紅光頭燈與防熊噴霧。",
+      summary: "步行 12–15 分鐘或搭免費 CTrain 至 8th St SW，一次購足登山杖、防滑防水鞋襪、紅光頭燈與防熊噴霧。",
       highlights: [
-        "建議備足兩車至少各 1 罐 Bear Spray 與快取腰套（櫃檯登記姓名即可購買）",
+        "建議為我們這車備足 1 至 2 罐 Bear Spray 與快取腰套（櫃檯登記姓名即可購買）",
         "採買 Day 4/5/8/9 深夜觀星專用紅光手電筒／頭燈"
       ],
-      tips: ["【安全紅線】買好防熊噴霧務必先收於飯店房間大行李，嚴禁帶入機場安檢區或帶上飛機！Day 4 搭 Uber 去取車時再放入兩車後車廂。"],
+      tips: ["【安全紅線】買好防熊噴霧務必先收於飯店房間大行李，嚴禁帶入機場安檢區或帶上飛機！Day 4 搭 Uber 去機場接同車朋友並取車時再放入休旅車後車廂。"],
       mapQuery: "MEC+Calgary+830+10+Ave+SW",
       suggestedDays: [1],
       recommendedSwaps: ["calgary_library", "studio_bell"]
@@ -627,7 +627,7 @@ window.BANFF_DATA = {
     // --- Day 4 ---
     calgary_downtown_lunch: {
       id: "calgary_downtown_lunch",
-      title: "卡加利市中心熱食午餐（我們 3 人）",
+      title: "卡加利市中心熱食午餐（我們 2 人）",
       enTitle: "Calgary Downtown Hot Lunch (Stephen Ave)",
       imageId: "hyatt_calgary",
       category: "dining",
@@ -643,15 +643,15 @@ window.BANFF_DATA = {
         "嚴守熱食原則（不吃乾糧冷食）",
         "緊鄰飯店與 Stephen Ave 步行 3 分鐘圈"
       ],
-      tips: ["13:35 返回 Hyatt 領回大行李與防熊噴霧，13:45 叫一輛 Uber XL 直奔 YYC。"],
+      tips: ["13:35 返回 Hyatt 領回大行李與防熊噴霧，13:45 我們 2 人搭 Uber（大件行李多可叫 XL）直奔 YYC 接同車第 3 位朋友。"],
       mapQuery: "Stephen+Avenue+Calgary",
       suggestedDays: [4],
       recommendedSwaps: ["calgary_library", "st_patricks_island"]
     },
     yyc_rental: {
       id: "yyc_rental",
-      title: "14:30 YYC 接情侶朋友 ＋ 同步領取兩台休旅車（3＋2）",
-      enTitle: "YYC Rental Car Centre Two-Car Pickup (14:30)",
+      title: "14:30 YYC 接同車第 3 位朋友 ＋ 領取休旅車（我們這車 3 人會合）",
+      enTitle: "YYC Airport Friend Pickup & SUV Rental (14:30)",
       imageId: "yyc_rental",
       category: "logistics",
       defaultTime: "13:45–14:40",
@@ -660,8 +660,8 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "free",
       requiresBooking: true,
-      bookingDetail: "雙車主駕駛務必註冊 Skip-the-Counter / Emerald Club 免臨櫃（Day 4 14:30 取 ➔ Day 10 14:30 還）",
-      summary: "我們 3 人 13:45 搭 Uber XL 至 YYC 會合已出關之情侶朋友（全團 5 人），領取兩台車（3＋2）、置入防熊噴霧並綁定車牌買 K-Pass。",
+      bookingDetail: "主駕駛務必註冊 Skip-the-Counter / Emerald Club 免臨櫃（Day 4 14:30 取 ➔ Day 10 14:30 還）",
+      summary: "我們先在卡加利的 2 人 13:45 搭 Uber 至 YYC 接已出關之同車第 3 位朋友（我們這車 3 人全員到齊；情侶檔全程獨立行動僅於 Canmore 合住），領取休旅車、置入防熊噴霧並綁定車牌買 K-Pass。",
       highlights: [
         "Day 4 14:30 取車 ➔ Day 10 14:30 還車，精準 6 天整無超時費",
         "Stoney Trail (201) ➔ 1A 避開週六 1 號國道壅塞",
@@ -684,7 +684,7 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "free",
       requiresBooking: true,
-      bookingDetail: "務必預訂【15:30 Interactive Tour（5 位成人）】每場限額 12 人",
+      bookingDetail: "務必預訂【15:30 Interactive Tour（3 位成人）】每場限額 12 人",
       summary: "經 1A 公路西北直達，與保育員走入圍欄近距離觀察高狼血統狼犬的社會互動，導覽後續逛 Sanctuary Walk 至 17:00 閉園。",
       highlights: [
         "非動物園籠養體驗，深度了解狼犬階級與保護知識",
@@ -716,7 +716,7 @@ window.BANFF_DATA = {
         "近看透明石灰岩地下湧泉氣泡與水鳥濕地",
         "抬頭仰望 Mount Yamnuska 垂直斷層大岩壁"
       ],
-      tips: ["需於 YYC 取車後購買本日份 Day 4 K-Pass（每車 15 加幣、兩車 30 加幣）。想更早進 Canmore 且再省 30 加幣，可一鍵抽換為免 K-Pass 的「Stoney Nakoda 賞山休息站」！"],
+      tips: ["需於 YYC 取車後購買本日份 Day 4 K-Pass（單日票 15 加幣）。想更早進 Canmore 且現省 15 加幣，可一鍵抽換為免 K-Pass 的「Stoney Nakoda 賞山休息站」！"],
       mapQuery: "Many+Springs+Trailhead+Bow+Valley",
       suggestedDays: [4, 9],
       recommendedSwaps: ["stoney_nakoda", "policemans_creek"]
@@ -737,11 +737,11 @@ window.BANFF_DATA = {
       bookingDetail: "",
       summary: "Hwy 1 Exit 118 交流道服務休息站，完全免費且免購買 Day 4 K-Pass，停車上洗手間、喝熱咖啡兼仰望 Mount Yamnuska 垂直岩壁。",
       highlights: [
-        "抽換掉 Many Springs 後，兩車可現省 30 加幣 Day 4 K-Pass！",
+        "抽換掉 Many Springs 後，本車可現省 15 加幣 Day 4 K-Pass！",
         "不用走步道，直接讓剛下飛機的朋友早半小時進公寓休息",
         "正對 Mount Yamnuska 最震撼山壁"
       ],
-      tips: ["若抽換本項取代 Many Springs，下方「兩車通行證費用」會自動從 60 加幣調降為 30 加幣。"],
+      tips: ["若抽換本項取代 Many Springs，上方與總覽之「本車 K-Pass 費用」會自動從 30 加幣調降為 15 加幣。"],
       mapQuery: "Stoney+Nakoda+Resort+Highway+1+Exit+118",
       suggestedDays: [4],
       recommendedSwaps: ["many_springs", "cochrane_ranche"]
@@ -765,14 +765,14 @@ window.BANFF_DATA = {
         "傍晚順光眺望 Three Sisters 與 Rundle 山脈",
         "若 Day 4 想早點吃 BBQ 可移至任意住 Canmore 傍晚"
       ],
-      tips: ["先停 Safeway／Save-On-Foods（開至 22:00）採買 5 人份隔日早餐與牛排後再去散步。"],
+      tips: ["先停 Safeway／Save-On-Foods（開至 22:00）採買隔日早餐與牛排（3 人份，或合住共餐份量）後再去散步。"],
       mapQuery: "Policemans+Creek+Boardwalk+Canmore",
       suggestedDays: [4, 5, 8, 9],
       recommendedSwaps: ["canmore_downtown", "engine_bridge"]
     },
     canmore_bbq: {
       id: "canmore_bbq",
-      title: "Canmore 生鮮採買 ＋ 陽台 5 人牛排 BBQ 晚餐",
+      title: "Canmore 生鮮採買 ＋ 公寓陽台牛排 BBQ 晚餐",
       enTitle: "Canmore Apartment Balcony Steak BBQ",
       imageId: "canmore_bbq",
       category: "dining",
@@ -783,9 +783,9 @@ window.BANFF_DATA = {
       passType: "free",
       requiresBooking: false,
       bookingDetail: "Save-On-Foods / Safeway 營業至 22:00（自炊零候位）",
-      summary: "兩車採買亞伯達 AAA 安格斯牛排、烤蔬食與飲水，於 Canmore 度假公寓陽台邊看夕陽餘暉邊現烤歡迎熱食晚餐。",
+      summary: "採買亞伯達 AAA 安格斯牛排、烤蔬食與飲水，入住與各自行動的情侶檔合住之 Canmore 公寓並於陽台現烤歡迎熱食晚餐。",
       highlights: [
-        "零餐廳排隊壓力，剛下機情侶朋友可穿舒適家居服放鬆",
+        "零餐廳排隊壓力，剛下機的朋友可穿舒適家居服放鬆",
         "吃飽可洗漱先小睡一會兒再決定是否衝午夜觀星"
       ],
       tips: ["肉舖 Valbella Gourmet Foods 週六 17:00 打烊、週日公休，建議留待 Day 8 平日去逛。"],
@@ -903,13 +903,13 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "parks",
       requiresBooking: true,
-      bookingDetail: "建議提前訂位 Truffle Pigs Bistro（5 位）避開假日候位",
+      bookingDetail: "建議提前訂位 Truffle Pigs Bistro（3 位）避開假日候位",
       summary: "下山開至被山壁包圍的寧靜小鎮 Field，在人氣口碑餐廳 Truffle Pigs Bistro 享用 1 小時完整現做熱食午餐。",
       highlights: [
         "加拿大西岸評價極高的洛磯小鎮主廚餐館",
         "群山環繞的百年加拿大太平洋鐵路歷史站點"
       ],
-      tips: ["假日中午容易滿桌，建議行前先預約 5 位或提前入座。"],
+      tips: ["假日中午容易滿桌，建議行前先預約 3 位或提前入座。"],
       mapQuery: "Truffle+Pigs+Bistro+Field+BC",
       suggestedDays: [5],
       recommendedSwaps: ["banff_town", "lake_louise_village"]
@@ -1001,7 +1001,7 @@ window.BANFF_DATA = {
       highlights: [
         "【官方紅椅子 #2】傍晚團客撤離後獨享深邃白雲石峽谷",
         "7 座峽谷木橋視覺角度各異，水勢震耳",
-        "停車場寬敞，夏天週日傍晚兩台車亦不需排隊找位"
+        "停車場寬敞，夏天週日傍晚亦完全不需排隊找位"
       ],
       tips: ["往返爬升僅 40 公尺；請留意橋畔岩邊濕氣。"],
       mapQuery: "Marble+Canyon+Kootenay+National+Park",
@@ -1092,7 +1092,7 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "parks",
       requiresBooking: true,
-      bookingDetail: "推薦提前訂位 5 位 *Three Bears Brewery* / *Farm & Fire* / *Bear Street Tavern*",
+      bookingDetail: "推薦提前訂位 3 位 *Three Bears Brewery* / *Farm & Fire* / *Bear Street Tavern*",
       summary: "19:53 進班夫鎮停 Banff Train Station 免費大停車場（或 20:00 後免費路邊車位），享用 1 小時以上熱食晚餐後 21:22 日落前返 Canmore。",
       highlights: [
         "避開白天進鎮大塞車，20:00 後輕鬆找免費車位",
@@ -1117,14 +1117,14 @@ window.BANFF_DATA = {
       redChair: "official",
       passType: "parks",
       requiresBooking: true,
-      bookingDetail: "預訂 *Banff Cycle & Sport* / *Snowtips-Bactrax* 10:30 上午電輔車（5 位）",
+      bookingDetail: "預訂 *Banff Cycle & Sport* / *Snowtips-Bactrax* 10:30 上午電輔車（3 位）",
       summary: "把握 6 月底前限定「禁止私人汽車通行」無車黃金期，從班夫火車站騎經 Vermilion Lakes、Legacy Trail 至 Muleshoe【紅椅子 #3】與 Hillsdale Meadow 折返。",
       highlights: [
         "【官方紅椅子 #3】沒有汽車壓迫的 17 公里森林野生動物走廊",
         "順騎朱砂湖車道 Vermilion Lakes Rd 賞水中雪峰倒影",
         "電輔車加持，上下緩坡如履平地（約 45–50 分鐘達終點）"
       ],
-      tips: ["【雨天備案＆安全】5 人結伴同行、勿戴耳機、防熊噴霧放隨手可得處；若上午下雨不適合騎車，立即抽換「Fenland Trail」＋「Banff Park Museum」！"],
+      tips: ["【雨天備案＆安全】3 人結伴同行、勿戴耳機、防熊噴霧放隨手可得處；若上午下雨不適合騎車，立即抽換「Fenland Trail」＋「Banff Park Museum」！"],
       mapQuery: "Muleshoe+Picnic+Area+Banff",
       suggestedDays: [6],
       recommendedSwaps: ["fenland_trail", "banff_park_museum", "lower_bankhead"]
@@ -1141,10 +1141,10 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "parks",
       requiresBooking: false,
-      bookingDetail: "週一平日 13:00 已過 12:00 首波尖峰，仍建議 5 人預約 Bear Street 周邊餐館",
+      bookingDetail: "週一平日 13:00 已過 12:00 首波尖峰，仍建議 3 人預約 Bear Street 周邊餐館",
       summary: "還完電輔車後步行於 Banff Avenue 或 Bear Street 坐足 1 小時享用熱食午餐與補水，餐後驅車前往滑雪場轉乘站。",
       highlights: [
-        "免移車，兩台車一直免費停在火車站大停車場至 14:05",
+        "免移車，休旅車一直免費停在火車站大停車場至 14:05",
         "週一平日避開週末 12:00 大排長龍時段"
       ],
       tips: ["若想比表訂更早赴雙湖（如 light.v1.0 搭 13:00 班次），可改在 Lake Louise Village *Post Hotel Dining Room* 吃午餐。"],
@@ -1165,7 +1165,7 @@ window.BANFF_DATA = {
       passType: "parks",
       requiresBooking: true,
       bookingDetail: "搶訂 Parks Canada Shuttle「15:00–16:00 Moraine Lake 先行」（4 月搶 40%，6/19 08:00 搶 60%；12.75 加幣/人＋3.50/筆）",
-      summary: "開兩車停 Lake Louise Ski Resort 超大型免費停車場免搶位（省下每車約 42 加幣湖畔停車費），搭官方巴士直入私人車輛禁行之十峰谷寶石藍冰斗湖。",
+      summary: "車停 Lake Louise Ski Resort 超大型免費停車場免搶位（省下約 42 加幣湖畔停車費），搭官方巴士直入私人車輛禁行之十峰谷寶石藍冰斗湖。",
       highlights: [
         "20 加幣舊鈔經典背面構圖：登上往返僅 0.8 公里的 Rockpile 觀景台",
         "巨石堆岩縫極易近距離看到超萌北美鼠兔（Pikas）與金背地松鼠",
@@ -1213,10 +1213,10 @@ window.BANFF_DATA = {
       passType: "parks",
       requiresBooking: false,
       bookingDetail: "*Bill Peyto's Cafe* 開至 21:30；*The Outpost Pub* 免訂位開至 23:00（註：Timberwolf Pizza 週一公休）",
-      summary: "自滑雪場開 5 分鐘進村莊免費停車直接吃完熱食晚餐，讓全團今晚無須買菜洗碗，晚餐後順路收紅椅子即早睡。",
+      summary: "自滑雪場開 5 分鐘進村莊免費停車直接吃完熱食晚餐，今晚無須買菜洗碗，晚餐後順路收紅椅子即早睡。",
       highlights: [
         "Bill Peyto's Cafe 為當地超實惠木屋熱食選擇",
-        "Post Hotel 內 Post Hotel Dining Room 亦可 5 人預訂（或隔壁 The Outpost Pub 免訂位）"
+        "Post Hotel 內 Post Hotel Dining Room 亦可 3 人預訂（或隔壁 The Outpost Pub 免訂位）"
       ],
       tips: ["Timberwolf Pizza & Pasta Café 週一公休（Day 7 週二晚間才有開）。"],
       mapQuery: "Lake+Louise+Village+Alberta",
@@ -1368,7 +1368,7 @@ window.BANFF_DATA = {
         "全線中繼休息站延長為 10–15 分鐘，確保不累駕",
         "停車空間開闊免費，停 10 分鐘立即出發"
       ],
-      tips: ["本日全團 07:30 起床、08:00 兩車準時出發！"],
+      tips: ["本日 07:30 起床、08:00 準時出發！"],
       mapQuery: "Castle+Mountain+Viewpoint+Alberta",
       suggestedDays: [7],
       recommendedSwaps: ["castle_mountain_cliff", "morants_curve"]
@@ -1439,7 +1439,7 @@ window.BANFF_DATA = {
         "上午 10:00–11:00 太陽仰角最佳、零背光陰影",
         "全新拓寬木棧觀景平台與無障礙坡道"
       ],
-      tips: ["兩台車可依標示停入上層大停車場或步行柏油緩坡上台。"],
+      tips: ["休旅車可依標示停入上層大停車場或步行柏油緩坡上台。"],
       mapQuery: "Peyto+Lake+Viewpoint+Alberta",
       suggestedDays: [7],
       recommendedSwaps: ["bow_lake", "silverhorn_creek"]
@@ -1504,7 +1504,7 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "parks",
       requiresBooking: true,
-      bookingDetail: "建議 12:06 搶先預訂二樓 *Altitude Restaurant*（5 位），停北側免費 Lower Jasper-side Lot",
+      bookingDetail: "建議 12:06 搶先預訂二樓 *Altitude Restaurant*（3 位），停北側免費 Lower Jasper-side Lot",
       summary: "12:06 搶在 12:30–13:30 大批一日團客抵達前入座享完整 1 小時 15 分熱食午餐並換實體雪車票，徹底消除排隊！",
       highlights: [
         "北側免費 Lower Jasper-side Lot 好停免繞場",
@@ -1527,12 +1527,12 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "parks",
       requiresBooking: true,
-      bookingDetail: "務必上網預訂 Pursuit「Columbia Icefield Adventure」13:30 梯次（5 位成人）",
+      bookingDetail: "務必上網預訂 Pursuit「Columbia Icefield Adventure」13:30 梯次（3 位成人）",
       summary: "搭乘特製六輪巨輪雪車駛上萬年阿薩巴斯卡冰川表面喝一口冰川水；結束後直接請調度員安排搭接駁車回停車場，堅決跳過擁擠 Skywalk。",
       highlights: [
         "世界罕見可踏上深厚萬年活冰川表面的動態體驗",
         "直接放棄 Glacier Skywalk 避開全園區最塞的雙向接駁隊伍",
-        "約 14:55 準時返抵停車場分別取兩台車"
+        "約 14:55 準時返抵停車場取車"
       ],
       tips: ["冰川風大體感偏涼，務必穿防風防水外套、防滑健行鞋並備太陽眼鏡防雪地反光。"],
       mapQuery: "Athabasca+Glacier+Columbia+Icefield",
@@ -1582,7 +1582,7 @@ window.BANFF_DATA = {
         "停車場走 2 分鐘即達跨河石橋正視急流飛瀑",
         "【提前減壓閥】若在此結束折返不跑阿薩巴斯卡瀑布，可提前約 55 分鐘於 22:10 返回 Canmore！"
       ],
-      tips: ["若兩車有不同體力，亦可在此彈性分頭，各自返抵露易絲湖村會合吃晚餐！"],
+      tips: ["若當日時間充裕再續北開 20 分鐘往阿薩巴斯卡瀑布；想早睡則在此折返南下。"],
       mapQuery: "Sunwapta+Falls+Jasper+National+Park",
       suggestedDays: [7],
       recommendedSwaps: ["athabasca_falls", "wapta_falls"]
@@ -1742,7 +1742,7 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "parks",
       requiresBooking: true,
-      bookingDetail: "週二營業至 22:00 首選 *Timberwolf Pizza & Pasta Café*（5 人建議訂位），免訂位備案 *The Outpost Pub*（開至 23:00）",
+      bookingDetail: "週二營業至 22:00 首選 *Timberwolf Pizza & Pasta Café*（3 人建議訂位），免訂位備案 *The Outpost Pub*（開至 23:00）",
       summary: "免繞進湖區，直接停村內免費車位享用 1 小時現烤窯烤披薩或漢堡暖湯，吃飽再分兩段短途返家。",
       highlights: [
         "20:55 抵村仍趕得上 Timberwolf 週二晚間營業與 Outpost Pub 夜宵",
@@ -1816,7 +1816,7 @@ window.BANFF_DATA = {
       redChair: "norquay",
       passType: "parks",
       requiresBooking: true,
-      bookingDetail: "務必上網預訂 Mount Norquay Via Ferrata【11:30 Explorer 梯次（5 位）】；下山後步行 5 分鐘至纜車山頂紅椅子",
+      bookingDetail: "務必上網預訂 Mount Norquay Via Ferrata【11:30 Explorer 梯次（3 位）】；下山後步行 5 分鐘至纜車山頂紅椅子",
       summary: "搭 North American 雙人觀光吊椅上山，在 ACMG 認證嚮導與鋼索保護下攀登垂直石灰岩崖壁與高空吊橋，解散後再拍山頂雙紅椅子全景！",
       highlights: [
         "全行程最熱血刺激的「動態活動＋世界級地貌」代表作",
@@ -1864,7 +1864,7 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "free",
       requiresBooking: true,
-      bookingDetail: "務必預訂 *Canmore Raft Tours*【18:00 The Townie 梯次（5 位）】；於 Engine Bridge 碼頭報到",
+      bookingDetail: "務必預訂 *Canmore Raft Tours*【18:00 The Townie 梯次（3 位）】；於 Engine Bridge 碼頭報到",
       summary: "開車僅 5 分鐘抵碼頭，全程由專業解說嚮導操槳（完全免自己划船、零體力消耗），順光平穩漂過三姊妹峰尋找河狸、魚鷹、白頭海雕與馬鹿！",
       highlights: [
         "完全符合「免自己划船」規則的高質感純生態觀察體驗",
@@ -1888,7 +1888,7 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "free",
       requiresBooking: true,
-      bookingDetail: "推薦提前預訂 5 位 *Crazyweed Kitchen* 或 *The Wood Restaurant*",
+      bookingDetail: "推薦提前預訂 3 位 *Crazyweed Kitchen* 或 *The Wood Restaurant*",
       summary: "漂流後於 Canmore 鎮上享用 1 小時 15 分鐘暖胃晚餐，21:00 前返房先睡 2.5 小時養足精神再追午夜銀河！",
       highlights: [
         "Crazyweed Kitchen 為 Canmore 當地口碑最佳的創意西餐之一",
@@ -1941,7 +1941,7 @@ window.BANFF_DATA = {
         "距 Driftwood 僅 6 分鐘車程，起風或想早回時的絕佳半路撤退點",
         "正南南東縱谷缺口 4.8°–5.5° 露出銀河核心"
       ],
-      tips: ["夜晚務必 5 人聚在車旁 5–10 公尺內，絕不進森林步道。"],
+      tips: ["夜晚務必 3 人聚在車旁 5–10 公尺內，絕不進森林步道。"],
       mapQuery: "Goat+Creek+Trailhead+Canmore",
       suggestedDays: [8, 9],
       recommendedSwaps: ["spray_lakes_milkyway", "barrier_lake", "lake_minnewanka"]
@@ -2015,7 +2015,7 @@ window.BANFF_DATA = {
         "正午岩石曬暖時極易遇見高山旱獺（Hoary Marmots）與鼠兔",
         "每年僅 6/15 起解封開放，我們恰在最美開通週造訪"
       ],
-      tips: ["五人結伴並攜帶防熊噴霧。若遇兩車 3＋2 想分隊拆開或突發封路，可一鍵抽換為「Ha Ling Peak 哈靈峰」或「Troll Falls 瀑布」！"],
+      tips: ["三人結伴並攜帶防熊噴霧。若想換高強度路線或遇突發封路，可一鍵抽換為「Ha Ling Peak 哈靈峰」或「Troll Falls 瀑布」！"],
       mapQuery: "Highwood+Pass+Ptarmigan+Cirque",
       suggestedDays: [9],
       recommendedSwaps: ["ha_ling_peak", "troll_falls", "grassi_lakes"]
@@ -2056,11 +2056,11 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "free",
       requiresBooking: true,
-      bookingDetail: "5 人建議先訂位或 15:20 離峰時段入座 Canmore 鎮中心餐館",
+      bookingDetail: "3 人建議先訂位或 15:20 離峰時段入座 Canmore 鎮中心餐館",
       summary: "走完 Ptarmigan Cirque 返回 Canmore 鎮中心享完整 1 小時 10 分鐘熱食午餐，補充能量準備進行下午 4 選 1 輕鬆活動。",
       highlights: [
         "下午離峰時段免排隊輕鬆享熱食",
-        "餐後可依兩車意願決定合流或 3＋2 拆隊"
+        "餐後可依體力自由選擇 4 項輕鬆活動"
       ],
       tips: ["若當日先停 Kananaskis Village（如 light.v1.0 11:30 午餐），可直接調動順序。"],
       mapQuery: "Main+Street+Canmore+Alberta",
@@ -2083,7 +2083,7 @@ window.BANFF_DATA = {
       summary: "距鎮中心僅 8 分鐘車程，邊在針葉林間競技 9 洞或 18 洞飛盤高爾夫邊遠眺朗德爾山與三姊妹峰，戶外空曠完全免排隊！",
       highlights: [
         "冬奧級國家公園森林球場，有趣又不累",
-        "可隨時與【B Grassi Lakes】【C 百年鐵橋尋駝鹿】【D 鎮上慢活】一鍵抽換或 3＋2 拆隊進行！"
+        "可隨時與【B Grassi Lakes】【C 百年鐵橋尋駝鹿】【D 鎮上慢活】一鍵抽換搭配！"
       ],
       tips: ["下午 16:30–19:15 時段充裕、無任何趕場壓力。"],
       mapQuery: "Canmore+Nordic+Centre+Provincial+Park",
@@ -2151,7 +2151,7 @@ window.BANFF_DATA = {
       bookingDetail: "",
       summary: "留在 Canmore 第 8 大街木屋小鎮逛當地畫廊、戶外用品店與 Rocky Mountain Soap 手工皂店，並在咖啡館喝熱飲放空。",
       highlights: [
-        "零車程壓力，隨時回公寓整理兩車行李",
+        "零車程壓力，隨時回公寓整理行李",
         "可採買加拿大亞伯達在地手作伴手禮"
       ],
       tips: ["最後一晚別排太晚，保留時間從容清冰箱＆打包上飛機行李。"],
@@ -2198,7 +2198,7 @@ window.BANFF_DATA = {
       passType: "free",
       requiresBooking: false,
       bookingDetail: "",
-      summary: "10:15 退房並交妥兩車防熊噴霧後沿 1A 往東行駛 35 分鐘，於鬼湖水庫觀景處伸展 20 分鐘，離開山區前最後一次開闊道別整排洛磯山脈！",
+      summary: "10:15 退房並交妥防熊噴霧後沿 1A 往東行駛 35 分鐘，於鬼湖水庫觀景處伸展 20 分鐘，離開山區前最後一次開闊道別整排洛磯山脈！",
       highlights: [
         "延長至完整 20 分鐘休息賞景時間",
         "完全免費、免 K-Pass 且零塞車",
@@ -2221,7 +2221,7 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "free",
       requiresBooking: true,
-      bookingDetail: "5 人推薦上 Tock 預訂 *Fence & Post* 11:30（或 *Aama Nepalese Cuisine* / *Texas Gate*）",
+      bookingDetail: "3 人推薦上 Tock 預訂 *Fence & Post* 11:30（或 *Aama Nepalese Cuisine* / *Texas Gate*）",
       summary: "享用完整熱食午餐後漫步 1st Street West 歷史木造老街並品嚐創立於 1948 年的 MacKay's Ice Cream（若門口排太長則散步 Bow River Pathway）。",
       highlights: [
         "Aama Nepalese 尼泊爾蒸餃／Fence & Post 本地料理評價皆極高",
@@ -2251,15 +2251,15 @@ window.BANFF_DATA = {
         "全室內冷暖空調，距離 YYC 機場加油與還車處極近",
         "僅 5% GST 聯邦稅（比溫哥華 12%／多倫多 13% 便宜超多）"
       ],
-      tips: ["請抓緊 13:55 前出發加油並於 14:30 準時抵達 YYC 還兩台車！"],
+      tips: ["請抓緊 13:55 前出發加油並於 14:30 準時抵達 YYC 還車！"],
       mapQuery: "CrossIron+Mills+Balzac+Alberta",
       suggestedDays: [10],
       recommendedSwaps: ["cochrane_town", "cochrane_ranche"]
     },
     yyc_return: {
       id: "yyc_return",
-      title: "14:30 YYC Rental Car Centre 兩車加油同點還車",
-      enTitle: "YYC Rental Car Centre Return (2 Vehicles at 14:30)",
+      title: "14:30 YYC Rental Car Centre 加油同點還車",
+      enTitle: "YYC Rental Car Centre Return (14:30)",
       imageId: "yyc_rental",
       category: "logistics",
       defaultTime: "14:05–14:30",
@@ -2268,11 +2268,11 @@ window.BANFF_DATA = {
       redChair: null,
       passType: "free",
       requiresBooking: false,
-      bookingDetail: "13:30 離開 Cochrane 接 Stoney Trail (201) 避開鹿腳大道車潮，加滿兩車油於 14:30 前同時交車",
-      summary: "兩台車沿 201 環城高架直達機場外圍加油站加滿油箱，於 14:15–14:30 同時完成還車手續，精準吻合 6 天整租期不產生加價。",
+      bookingDetail: "加滿油於 14:30 前交車",
+      summary: "沿 201 環城高架直達機場外圍加油站加滿油箱，於 14:15–14:30 完成還車手續，精準吻合 6 天整租期不產生加價。",
       highlights: [
         "走 Stoney Trail (201) 徹底繞開週五卡加利市區與 Deerfoot 壅塞",
-        "還兩車後預留 4.5 小時航廈逛街、免稅領貨與貴賓室候機"
+        "還車後預留 4.5 小時航廈逛街、免稅領貨與貴賓室候機"
       ],
       tips: ["再次確認車上遺留物品與防熊噴霧已在山區妥善回收（絕對不能進入航廈安檢區）。"],
       mapQuery: "YYC+Rental+Car+Centre+Calgary",
@@ -2627,44 +2627,44 @@ window.BANFF_DATA = {
       description: "除 Day 7 外住 Canmore 每日單一主行程、嚴格零排隊（Day 4 Stoney Nakoda、Day 5 只走 93S、Day 6 只走雙湖、Day 9 只走冰斗）。",
       daysOverride: {
         4: [
-          { itemId: "calgary_downtown_lunch", timeSlot: "12:00–13:35", driveMin: 0, party: "three" },
-          { itemId: "yyc_rental", timeSlot: "13:45–14:40", driveMin: 25, party: "all" },
-          { itemId: "yamnuska_wolfdog", timeSlot: "15:20–17:00", driveMin: 40, party: "all" },
-          { itemId: "stoney_nakoda", timeSlot: "17:30–17:45", driveMin: 30, party: "all" },
-          { itemId: "canmore_bbq", timeSlot: "19:30–21:15", driveMin: 20, party: "all" },
-          { itemId: "quarry_lake", timeSlot: "23:50–01:00", driveMin: 5, party: "all" }
+          { itemId: "calgary_downtown_lunch", timeSlot: "12:00–13:35", driveMin: 0, party: "calgary2" },
+          { itemId: "yyc_rental", timeSlot: "13:45–14:40", driveMin: 25, party: "three" },
+          { itemId: "yamnuska_wolfdog", timeSlot: "15:20–17:00", driveMin: 40, party: "three" },
+          { itemId: "stoney_nakoda", timeSlot: "17:30–17:45", driveMin: 30, party: "three" },
+          { itemId: "canmore_bbq", timeSlot: "19:30–21:15", driveMin: 20, party: "three" },
+          { itemId: "quarry_lake", timeSlot: "23:50–01:00", driveMin: 5, party: "three" }
         ],
         5: [
-          { itemId: "castle_mountain_cliff", timeSlot: "13:23–13:38", driveMin: 38, party: "all" },
-          { itemId: "marble_canyon", timeSlot: "13:55–15:00", driveMin: 17, party: "all" },
-          { itemId: "paint_pots", timeSlot: "15:03–16:03", driveMin: 3, party: "all" },
-          { itemId: "numa_falls", timeSlot: "16:13–16:33", driveMin: 10, party: "all" },
-          { itemId: "continental_divide", timeSlot: "16:48–17:03", driveMin: 15, party: "all" },
-          { itemId: "cascade_ponds", timeSlot: "17:35–17:55", driveMin: 32, party: "all" }
+          { itemId: "castle_mountain_cliff", timeSlot: "13:23–13:38", driveMin: 38, party: "three" },
+          { itemId: "marble_canyon", timeSlot: "13:55–15:00", driveMin: 17, party: "three" },
+          { itemId: "paint_pots", timeSlot: "15:03–16:03", driveMin: 3, party: "three" },
+          { itemId: "numa_falls", timeSlot: "16:13–16:33", driveMin: 10, party: "three" },
+          { itemId: "continental_divide", timeSlot: "16:48–17:03", driveMin: 15, party: "three" },
+          { itemId: "cascade_ponds", timeSlot: "17:35–17:55", driveMin: 32, party: "three" }
         ],
         6: [
-          { itemId: "castle_mtn_day7", timeSlot: "10:55–11:10", driveMin: 40, party: "all" },
-          { itemId: "lake_louise_village", timeSlot: "11:30–12:40", driveMin: 20, party: "all" },
-          { itemId: "moraine_lake", timeSlot: "13:25–15:10", driveMin: 5, party: "all" },
-          { itemId: "lake_louise", timeSlot: "15:35–17:20", driveMin: 0, party: "all" },
-          { itemId: "castle_junction_night", timeSlot: "19:20–19:30", driveMin: 20, party: "all" },
-          { itemId: "two_jack_lake", timeSlot: "19:58–20:15", driveMin: 28, party: "all" },
-          { itemId: "valleyview_banff", timeSlot: "20:25–20:40", driveMin: 10, party: "all" }
+          { itemId: "castle_mtn_day7", timeSlot: "10:55–11:10", driveMin: 40, party: "three" },
+          { itemId: "lake_louise_village", timeSlot: "11:30–12:40", driveMin: 20, party: "three" },
+          { itemId: "moraine_lake", timeSlot: "13:25–15:10", driveMin: 5, party: "three" },
+          { itemId: "lake_louise", timeSlot: "15:35–17:20", driveMin: 0, party: "three" },
+          { itemId: "castle_junction_night", timeSlot: "19:20–19:30", driveMin: 20, party: "three" },
+          { itemId: "two_jack_lake", timeSlot: "19:58–20:15", driveMin: 28, party: "three" },
+          { itemId: "valleyview_banff", timeSlot: "20:25–20:40", driveMin: 10, party: "three" }
         ],
         8: [
-          { itemId: "canmore_lunch_nap", timeSlot: "11:15–12:35", driveMin: 0, party: "all" },
-          { itemId: "norquay_lookout", timeSlot: "13:05–13:20", driveMin: 30, party: "all" },
-          { itemId: "norquay_via_ferrata", timeSlot: "13:30–17:30", driveMin: 5, party: "all" },
-          { itemId: "canmore_dinner_day8", timeSlot: "20:00–21:15", driveMin: 25, party: "all" },
-          { itemId: "spray_lakes_milkyway", timeSlot: "23:45–01:30", driveMin: 21, party: "all" }
+          { itemId: "canmore_lunch_nap", timeSlot: "11:15–12:35", driveMin: 0, party: "three" },
+          { itemId: "norquay_lookout", timeSlot: "13:05–13:20", driveMin: 30, party: "three" },
+          { itemId: "norquay_via_ferrata", timeSlot: "13:30–17:30", driveMin: 5, party: "three" },
+          { itemId: "canmore_dinner_day8", timeSlot: "20:00–21:15", driveMin: 25, party: "three" },
+          { itemId: "spray_lakes_milkyway", timeSlot: "23:45–01:30", driveMin: 21, party: "three" }
         ],
         9: [
-          { itemId: "barrier_lake", timeSlot: "10:43–11:03", driveMin: 28, party: "all" },
-          { itemId: "canmore_lunch_day9", timeSlot: "11:30–12:40", driveMin: 18, party: "all" },
-          { itemId: "wedge_pond", timeSlot: "12:50–13:05", driveMin: 10, party: "all" },
-          { itemId: "ptarmigan_cirque", timeSlot: "13:35–17:35", driveMin: 30, party: "all" },
-          { itemId: "mt_lorette_ponds", timeSlot: "18:13–18:28", driveMin: 38, party: "all" },
-          { itemId: "canmore_farewell_dinner", timeSlot: "19:05–21:05", driveMin: 35, party: "all" }
+          { itemId: "barrier_lake", timeSlot: "10:43–11:03", driveMin: 28, party: "three" },
+          { itemId: "canmore_lunch_day9", timeSlot: "11:30–12:40", driveMin: 18, party: "three" },
+          { itemId: "wedge_pond", timeSlot: "12:50–13:05", driveMin: 10, party: "three" },
+          { itemId: "ptarmigan_cirque", timeSlot: "13:35–17:35", driveMin: 30, party: "three" },
+          { itemId: "mt_lorette_ponds", timeSlot: "18:13–18:28", driveMin: 38, party: "three" },
+          { itemId: "canmore_farewell_dinner", timeSlot: "19:05–21:05", driveMin: 35, party: "three" }
         ]
       }
     }

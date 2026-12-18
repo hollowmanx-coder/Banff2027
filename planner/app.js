@@ -2,14 +2,18 @@
   "use strict";
 
   const DATA = window.BANFF_DATA;
-  const STORAGE_KEY = "banff2027_planner_v1";
+  const STORAGE_KEY = "banff2027_planner_v2";
   const THEME_KEY = "banff2027_planner_theme";
 
   const PARTY_LABELS = {
-    all: "全團 5 人（兩車）",
-    three: "我們 3 人車",
-    two: "情侶 2 人車"
+    three: "我們這車 3 人",
+    calgary2: "我們 2 人（接機前）",
+    all5: "公寓合住 5 人（含情侶檔）"
   };
+
+  function defaultPartyForDay(dayNum) {
+    return Number(dayNum) <= 3 ? "calgary2" : "three";
+  }
 
   let state = loadState();
   let undoStack = [];
@@ -199,23 +203,19 @@
 
     const parksDayCount = parksDays.size;
     const parksCostPerCar = parksDayCount >= 7 ? 151.25 : +(parksDayCount * 22).toFixed(2);
-    const parksTotal2Cars = +(parksCostPerCar * 2).toFixed(2);
 
     const kpassDayCount = kpassCalDates.size;
     const kpassCostPerCar = kpassDayCount >= 6 ? 90 : kpassDayCount * 15;
-    const kpassTotal2Cars = kpassCostPerCar * 2;
 
     return {
       maxDrive,
       parksDays: Array.from(parksDays).sort((a, b) => a - b),
       parksDayCount,
       parksCostPerCar,
-      parksTotal2Cars,
       kpassDates: Array.from(kpassCalDates).sort(),
       kpassDayCount,
       kpassCostPerCar,
-      kpassTotal2Cars,
-      totalPass2Cars: +(parksTotal2Cars + kpassTotal2Cars).toFixed(2),
+      totalPassCost: +(parksCostPerCar + kpassCostPerCar).toFixed(2),
       officialChairs: Array.from(officialChairs),
       norquayChairs: Array.from(norquayChairs),
       bookingItems,
@@ -272,7 +272,7 @@
         ${stats.violations.length ? `⚠️ ${stats.violations.length} 項車程/原則警示` : `✓ 最長車程 ${stats.maxDrive}m（45m內）`}
       </span>
       <span class="stat-pill crimson">🪑 紅椅子 ${esc(chairStr)}</span>
-      <span class="stat-pill">🎫 兩車通行證 約 ${stats.totalPass2Cars} 加幣</span>
+      <span class="stat-pill">🎫 本車通行證 約 ${stats.totalPassCost} 加幣</span>
       <span class="stat-pill warn">📌 需預約 ${stats.bookingItems.length} 項</span>
     `;
   }
@@ -435,10 +435,10 @@
             <div class="card-controls">
               <button class="btn btn-sm btn-primary" type="button" data-open-swap="${dayNum}:${idx}">⇄ 抽換行程</button>
               <button class="btn btn-sm" type="button" data-zoom-item="${esc(item.id)}">📖 攻略與地圖</button>
-              <select class="mini-select" aria-label="分車分配" data-edit-party="${dayNum}:${idx}">
-                <option value="all" ${entry.party === "all" ? "selected" : ""}>🚙🚙 ${PARTY_LABELS.all}</option>
-                <option value="three" ${entry.party === "three" ? "selected" : ""}>🚙 ${PARTY_LABELS.three}</option>
-                <option value="two" ${entry.party === "two" ? "selected" : ""}>🚗 ${PARTY_LABELS.two}</option>
+              <select class="mini-select" aria-label="人數／同行標記" data-edit-party="${dayNum}:${idx}">
+                <option value="three" ${entry.party === "three" || !PARTY_LABELS[entry.party] ? "selected" : ""}>🚙 ${PARTY_LABELS.three}</option>
+                <option value="calgary2" ${entry.party === "calgary2" ? "selected" : ""}>🚶 ${PARTY_LABELS.calgary2}</option>
+                <option value="all5" ${entry.party === "all5" ? "selected" : ""}>🏠 ${PARTY_LABELS.all5}</option>
               </select>
             </div>
             <div class="card-controls">
@@ -601,28 +601,28 @@
     main.innerHTML = `
       <div class="overview-grid">
         <div class="panel-card">
-          <h2>🎫 兩台車通行證即時試算（隨抽換動態變動）</h2>
-          <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">共 5 位成人分乘「我們 3 人車 ＋ 情侶 2 人車」，兩台車各自購證：</p>
+          <h2>🎫 我們這車（3 人）通行證即時試算（隨抽換動態變動）</h2>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">本行程由「我們這車 3 人」同車行動（情侶檔 2 人全程各自租車獨立行動，僅於 Canmore 公寓合住）：</p>
           <ul class="checklist">
             <li class="check-row">
               <span>🏞️</span>
               <div>
                 <strong>Parks Canada 國家公園通行證</strong>（需用 ${stats.parksDayCount} 天：${stats.parksDays.map((x) => `Day ${x}`).join("、") || "無"}）<br/>
-                每車約 <strong>${stats.parksCostPerCar} 加幣</strong> ➔ 兩車合計約 <strong>${stats.parksTotal2Cars} 加幣</strong>
-                <span style="color:var(--success);font-weight:600;">（比兩車年票 302.5 加幣省 ${+(302.5 - stats.parksTotal2Cars).toFixed(2)} 加幣）</span>
+                我們這車（Group/Family Daily Pass 約 22 加幣／日）：約 <strong>${stats.parksCostPerCar} 加幣</strong>
+                <span style="color:var(--success);font-weight:600;">（比本車年票 151.25 加幣省 ${+(151.25 - stats.parksCostPerCar).toFixed(2)} 加幣）</span>
               </div>
             </li>
             <li class="check-row">
               <span>🌲</span>
               <div>
                 <strong>Kananaskis 保育通行證</strong>（需用 ${stats.kpassDayCount} 天：${stats.kpassDates.join("、") || "無"}）<br/>
-                每車 <strong>${stats.kpassCostPerCar} 加幣</strong> ➔ 兩車合計 <strong>${stats.kpassTotal2Cars} 加幣</strong>
-                <span style="color:var(--muted);">（將 Day 4 Many Springs 換成 Stoney Nakoda 可現省 30 加幣！）</span>
+                我們這車（15 加幣／日）：<strong>${stats.kpassCostPerCar} 加幣</strong>
+                <span style="color:var(--muted);">（將 Day 4 Many Springs 換成 Stoney Nakoda 可現省 15 加幣！）</span>
               </div>
             </li>
             <li class="check-row">
               <span>💳</span>
-              <div><strong>兩車通行證總預估：約 ${stats.totalPass2Cars} 加幣</strong></div>
+              <div><strong>我們這車通行證總預估：約 ${stats.totalPassCost} 加幣</strong></div>
             </li>
           </ul>
         </div>
@@ -643,7 +643,7 @@
             ${avoidHtml}
             <li class="check-row">
               <span>✈️</span>
-              <div><strong>YYC SpacePort Museum 已永久關閉</strong>；14:30 還兩車後善用 <em>shopdutyfree.com</em> 預訂（20% 折扣免排隊）與 D/E 區 Aspire Lounge 候機至 19:00 起飛。</div>
+              <div><strong>YYC SpacePort Museum 已永久關閉</strong>；14:30 還車後善用 <em>shopdutyfree.com</em> 預訂（20% 折扣免排隊）與 D/E 區 Aspire Lounge 候機至 19:00 起飛。</div>
             </li>
           </ul>
         </div>
@@ -829,7 +829,7 @@
         itemId: newItemId,
         timeSlot: keepSlot || newItem.defaultTime,
         driveMin: newItem.driveMin,
-        party: oldEntry ? oldEntry.party : "all"
+        party: oldEntry ? oldEntry.party : defaultPartyForDay(day)
       };
       showToast(`已將 Day ${day} 該時段抽換為「${newItem.title}」`);
     } else {
@@ -837,7 +837,7 @@
         itemId: newItemId,
         timeSlot: newItem.defaultTime || "待排時段",
         driveMin: newItem.driveMin || 0,
-        party: "all"
+        party: defaultPartyForDay(day)
       });
       showToast(`已新增「${newItem.title}」至 Day ${day}`);
     }
@@ -889,9 +889,9 @@
       `# 2027 洛磯山脈自駕規劃（互動客製匯出版）`,
       ``,
       `- **日期**：${DATA.META.dates}`,
-      `- **成員與分車**：${DATA.META.partySize} 位成人（${DATA.META.partySplit}）`,
+      `- **旅遊組成**：我們這車 ${DATA.META.partySize} 位成人（${DATA.META.partySplit}）`,
       `- **租還車與班機**：${DATA.META.rentalWindow}；${DATA.META.flightTime}`,
-      `- **通行證預估（兩車合計）**：約 **${stats.totalPass2Cars} 加幣**（Parks Canada 約 ${stats.parksTotal2Cars} 加幣 ＋ Kananaskis ${stats.kpassTotal2Cars} 加幣）`,
+      `- **通行證預估（我們這車）**：約 **${stats.totalPassCost} 加幣**（Parks Canada 約 ${stats.parksCostPerCar} 加幣 ＋ Kananaskis ${stats.kpassCostPerCar} 加幣）`,
       `- **紅椅子進度**：官方紅椅子 ${stats.officialChairs.length} 處 ＋ Norquay ${stats.norquayChairs.length} 處`,
       stats.violations.length ? `- **⚠️ 警示提醒**：${stats.violations.join("；")}` : `- **車程檢查**：全線單段皆控制在 45 分鐘以內（最長 ${stats.maxDrive} 分鐘）`,
       ``,
@@ -909,7 +909,7 @@
         for (const entry of list) {
           const item = getItem(entry.itemId);
           if (!item) continue;
-          const pLabel = entry.party !== "all" ? `【${PARTY_LABELS[entry.party]}】` : "";
+          const pLabel = (entry.party && entry.party !== "three" && PARTY_LABELS[entry.party]) ? `【${PARTY_LABELS[entry.party]}】` : "";
           const drvStr = entry.driveMin > 0 ? `（車程 ${entry.driveMin} 分鐘）` : "";
           const chairStr = item.redChair ? ` 🪑` : "";
           lines.push(`- **${entry.timeSlot}** ${pLabel}${item.title}${chairStr}${drvStr} — ${item.summary}`);
@@ -1105,7 +1105,7 @@
             itemId: id,
             timeSlot: item.defaultTime || "待排時段",
             driveMin: item.driveMin || 0,
-            party: "all"
+            party: defaultPartyForDay(targetDay)
           });
           saveState();
           showToast(`已將「${item.title}」加入 Day ${targetDay}`);
@@ -1280,10 +1280,10 @@
           itemId: newId,
           timeSlot,
           driveMin,
-          party: state.schedule[day][index].party || "all"
+          party: state.schedule[day][index].party || defaultPartyForDay(day)
         };
       } else {
-        state.schedule[day].push({ itemId: newId, timeSlot, driveMin, party: "all" });
+        state.schedule[day].push({ itemId: newId, timeSlot, driveMin, party: defaultPartyForDay(day) });
       }
       saveState();
       closeDrawer();
